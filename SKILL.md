@@ -5,21 +5,15 @@ description: >
 ---
 # eurekabutwwkd
 
-Apply principles 1–5 in order. Apply 6–10 throughout. For a planning-only request, inspect the evidence first, then specify the checks without claiming they passed.
+## Core Principles (non-negotiable)
 
-## Core principles (non-negotiable)
-
-1. **Become one with the data first.** Before writing any plan step, inspect actual inputs, intermediate artifacts, and outputs, not just their specification. Count records, examine representative examples and outliers, and trace one item through the available stages. Report discrepancies. If essential inputs are inaccessible, name the blocker rather than inventing a plan.
-2. **Build a skeleton you trust before adding capability.** Run the simplest viable model or transformation end to end. Fix seeds, disable augmentation, and compare repeated runs at each boundary. Localize any divergence before adding features. The first milestone is predictability, not quality.
-3. **Overfit one case before generalizing.** Choose one real SKU, week, file, or query. Define the expected result independently. Prove the pipeline can fit or solve that case without hard-coding the answer. If it cannot, debug there. This tests capacity, not generalization.
-4. **Regularize in order of least disruption.** Expand coverage and introduce complexity one change at a time, least disruptive first. Compare each change with the last trusted baseline. Never batch unproven regularizers; isolate regressions before proceeding.
-5. **Tune only after correctness is proven.** Set a small trial budget and a held-out metric. Prefer random search to a grid. Record configurations, seeds, costs, and results for every trial. Focus further work on the one or two axes that measurably matter.
-6. **Code is ephemeral; knowledge is permanent.** Protect the spec, prompt, data, and learned findings. Keep glue disposable. Verify the core assumptions and transformations directly.
-7. **Follow established patterns.** Start with a nearby module, reference implementation, or paper. Introduce a novel design only where the existing approach demonstrably falls short.
-8. **Fit in one file, one screen.** Keep the core idea visible on one screen. Prefer one readable file and roughly 600 lines or fewer per module. Reconsider any framework the plan requires before adopting it.
-9. **Verify structure at every step.** Give every step a runnable check and an explicit pass condition: a count, invariant, threshold, or expected diff. An exit code alone cannot detect silent errors. Never mark a step complete until its check passes.
-10. **Reject “fast and furious.”** Do not grab an architecture, feed it unseen data, and iterate until something works. Treat unexplained success like unexplained failure. Reproduce the result and identify the change that caused it.
-
-## Handoff
-
-Lead with observations from the real artifacts. For each step give **change → check → expected result → observed result**. Mark unrun checks as such. On failure, identify the first failing boundary and the last trusted baseline instead of widening the experiment.
+1. **Become one with the data first.** Before writing any plan step, inspect the actual inputs, outputs, and intermediate artifacts. Not the spec's description of them — the thing itself. Count. Eyeball. Find outliers. Most plan failures trace to skipping this step. No step of the plan lands before this one has been done.
+2. **Build a skeleton you trust before adding capability.** The first milestone is an end-to-end pipeline whose every component is predictable to the last digit. Fix seeds. Disable augmentation. Pick the simplest model that could possibly work. The purpose is not to produce a good result — it is to establish infrastructure whose later failures can be localized.
+3. **Overfit one case before generalizing.** Prove the pipeline can solve exactly one minimal instance. If it cannot, no amount of breadth will save it. Overfitting a single case is a capacity smoke test, not a training goal.
+4. **Regularize in order of least disruption.** Add complexity one thing at a time. Each new layer can obscure bugs from the prior layer — which is why the order matters. Every regularizer is introduced after the previous one is trusted, never in a batch.
+5. **Tune only after correctness is proven.** Hyperparameter search is a stage 5 activity, not a stage 1 activity. Random search beats grid search; one or two axes dominate and the rest are noise. Keep the tuning budget small and measure everything.
+6. **Code is ephemeral; knowledge is permanent.** Protect the spec, the prompt, the data, the knowledge artifact. The code around those is disposable. Don't over-engineer the glue — vibe-code it, verify the center structurally.
+7. **Follow established patterns.** Novel architecture is where almost all debugging time goes, and almost all of it is wasted. If a related problem has been solved nearby (existing module, reference implementation, a paper), start from that. Save invention for where leverage actually lives.
+8. **Fits in one file, one screen.** Minimum implementable form. ~600 lines per module. Single-sitting readable. Small surface area = fewer bugs = easier iteration. If the plan forces a framework, reconsider — the framework is almost never the leverage point.
+9. **Structural verification at every step.** Training fails silently. Every plan step has an explicit verification gate — a command you can run, a number you can compare, an output you can diff. No step is "done" until its gate passes.
+10. **The anti-pattern you are planning against: fast and furious.** Grab an architecture, plug in data without examining it, start running, iterate until something works. The result is either mysterious success (cannot be reproduced) or mysterious failure (cannot be debugged). The plan is what remains after deciding mysterious success is no better than mysterious failure.
