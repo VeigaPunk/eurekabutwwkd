@@ -2,6 +2,10 @@
 name: eurekabutwwkd
 description: >
   Use when asked for eurekabutwwkd, /skill:eurekabutwwkd, or a data-first approach to planning, building, or debugging an ML experiment, data pipeline, or reproducible engineering workflow. Inspect real artifacts before planning, prove one case, then generalize.
+metadata:
+  version: 1.0.0
+  repository: https://github.com/VeigaPunk/eurekabutwwkd
+  keywords: eurekabutwwkd, eureka, data-first, ml, planning, debugging
 ---
 # eurekabutwwkd
 
