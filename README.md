@@ -9,10 +9,14 @@ The full instructions live in [SKILL.md](SKILL.md).
 ## Install
 
 ```sh
-git clone --depth 1 https://github.com/VeigaPunk/eurekabutwwkd.git "$HOME/.agents/skills/eurekabutwwkd"
+d="$HOME/.agents/skills/eurekabutwwkd"
+if [ -d "$d/.git" ]; then git -C "$d" pull -q --ff-only; else git clone -q --depth 1 https://github.com/VeigaPunk/eurekabutwwkd.git "$d"; fi
 ```
 
 Start a new OMP session to load the skill. No build step or dependencies.
+
+Paste the lines again to update. Git refuses to overwrite a file you edited, or a directory that is
+not this clone. `git -C "$d" status --short` lists local changes; to uninstall, delete the directory.
 
 ## Use
 
